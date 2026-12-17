@@ -1,0 +1,26 @@
+{
+  "name": "jellyfin-bangumi-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome/Edge MV3 extension integrating Bangumi ratings, personal collection/scoring, and episode comments into Jellyfin Web.",
+  "license": "MIT",
+  "author": "wsh258",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wsh258/jellyfin-bangumi-extension.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Jellyfin Bangumi 评分与吐槽箱",
+  "version": "1.0.0",
+  "description": "在 Jellyfin 网页端展示 Bangumi 评分分布、个人打分点格子与单集吐槽箱，支持无 Bangumi ID 自动匹配与手动纠偏。",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "identity",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://api.bgm.tv/*",
+    "https://next.bgm.tv/*",
+    "https://bgm.tv/*",
+    "https://bangumi.tv/*",
+    "https://lain.bgm.tv/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Jellyfin Bangumi 设置",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:8096/*",
+        "http://127.0.0.1:8096/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "bgm_headers",
+        "enabled": true,
+        "path": "rules/bgm-headers.json"
+      }
+    ]
+  }
+}

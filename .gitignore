@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment secrets
+.env
+.env.*

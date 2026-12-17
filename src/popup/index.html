@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jellyfin Bangumi 设置</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Jellyfin Bangumi</h1>
+        </div>
+        <span class="version">v1.0.0</span>
+      </header>
+
+      <!-- Section 1: Jellyfin Site Management -->
+      <section class="panel">
+        <div class="panel-title">1. Jellyfin 站点管理</div>
+        <p class="hint">
+          默认已支持 <code>localhost:8096</code> 与 <code>127.0.0.1:8096</code>。若使用局域网 IP 或自建域名，请在此授权启用。
+        </p>
+
+        <div class="active-site" id="active-site-box">
+          <span id="active-site-text" class="site-label">正在检测当前标签页...</span>
+          <button type="button" class="btn btn-primary" id="btn-toggle-current" disabled>
+            启用当前站点
+          </button>
+        </div>
+
+        <div class="row" style="margin-top: 8px;">
+          <input
+            type="text"
+            class="input"
+            id="manual-origin-input"
+            placeholder="例如 https://jellyfin.example.com"
+          />
+          <button type="button" class="btn" id="btn-add-origin">添加</button>
+        </div>
+
+        <div class="list" id="origins-list"></div>
+      </section>
+
+      <!-- Section 2: Bangumi OAuth 2.0 Authorization -->
+      <section class="panel">
+        <div class="panel-title">2. Bangumi 账号授权（OAuth 2.0）</div>
+
+        <div id="user-card" class="user-card hidden">
+          <img id="user-avatar" class="user-avatar" alt="avatar" />
+          <div class="user-info">
+            <div class="user-name-row">
+              <span id="user-nickname" class="user-name"></span>
+              <span id="auth-mode-badge" class="mode-badge"></span>
+            </div>
+            <div id="user-username" class="hint"></div>
+            <div id="token-expiry" class="hint"></div>
+          </div>
+          <div class="user-actions">
+            <button type="button" class="btn btn-sm hidden" id="btn-refresh-oauth">刷新</button>
+            <button type="button" class="btn btn-sm" id="btn-logout">退出</button>
+          </div>
+        </div>
+
+        <div class="oauth-box">
+          <p class="hint">
+            与 jellyfin-plugin-bangumi 相同的标准 OAuth 2.0 授权，支持自动续期：
+            <br />1. 前往
+            <a href="https://bgm.tv/dev/app" target="_blank" rel="noopener noreferrer">
+              bgm.tv/dev/app 创建应用 ↗
+            </a>
+            （应用类型选 Web，回调地址填下方 URL）
+            <br />2. 填入 <code>App ID</code> 与 <code>App Secret</code> 后点击授权登录
+          </p>
+
+          <div class="field-label">回调地址（Redirect URI）</div>
+          <div class="row">
+            <input type="text" class="input" id="redirect-uri-input" readonly />
+            <button type="button" class="btn btn-sm" id="btn-copy-redirect">复制</button>
+          </div>
+
+          <div class="field-label">App ID（client_id）</div>
+          <input
+            type="text"
+            class="input full-width"
+            id="client-id-input"
+            placeholder="例如 bgm1234567890abcdef"
+          />
+
+          <div class="field-label">App Secret（client_secret）</div>
+          <div class="row">
+            <input
+              type="password"
+              class="input"
+              id="client-secret-input"
+              placeholder="粘贴 Bangumi App Secret"
+            />
+            <button type="button" class="btn btn-sm" id="btn-toggle-secret">显示</button>
+          </div>
+
+          <div class="oauth-submit-row">
+            <button type="button" class="btn btn-primary full-width" id="btn-oauth-login">
+              使用 Bangumi 账号授权登录
+            </button>
+          </div>
+          <p class="hint">点击后将弹出 Bangumi 授权窗口（弹窗可能自动关闭，授权在后台完成）。</p>
+        </div>
+
+        <details class="fallback-details" style="margin-top: 10px;">
+          <summary class="summary-toggle">备用：手动输入 Personal Access Token</summary>
+          <p class="hint" style="margin-top: 6px;">
+            若访问 <code>next.bgm.tv/demo/access-token</code> 报错，需先访问
+            <a href="https://next.bgm.tv/demo/login" target="_blank" rel="noopener noreferrer">
+              next.bgm.tv/demo/login ↗
+            </a>
+            登录新站。
+          </p>
+          <div class="row" style="margin-top: 6px;">
+            <input
+              type="password"
+              class="input"
+              id="token-input"
+              placeholder="粘贴 Personal Access Token"
+            />
+            <button type="button" class="btn btn-sm" id="btn-toggle-token">显示</button>
+            <button type="button" class="btn btn-sm" id="btn-save-token">验证</button>
+          </div>
+        </details>
+
+        <div id="token-msg" class="status-msg"></div>
+      </section>
+
+      <!-- Section 3: Cache & Manual Bindings -->
+      <section class="panel">
+        <div class="panel-title">3. 缓存与手动绑定</div>
+        <div class="stats-row">
+          <span class="hint" id="stats-text">读取中...</span>
+          <button type="button" class="btn btn-sm" id="btn-clear-cache">清空接口缓存</button>
+        </div>
+
+        <details style="margin-top: 8px;">
+          <summary class="summary-toggle">查看手动绑定列表</summary>
+          <div class="list" id="bindings-list" style="margin-top: 8px;"></div>
+        </details>
+      </section>
+    </div>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
